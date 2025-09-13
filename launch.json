@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "name": "Flutter",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define",
+        "accessToken=pk.eyJ1IjoicHJpdGkwMCIsImEiOiJjbHkxN25qaG0wdTBsMmlwd25jZTY2bHc2In0.Nr_2r1NZvA6_sW1oUJd_sw"
+      ]
+    }
+  ]
+}

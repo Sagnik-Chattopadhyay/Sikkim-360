@@ -8,6 +8,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:sikkim_app/event_adder.dart';
 import 'package:sikkim_app/event_viewer.dart';
+import 'package:sikkim_app/interactive_map.dart';
+import 'package:sikkim_app/home.dart';
 
 
 
@@ -127,6 +129,26 @@ class _HomescreenState extends State<Homescreen> {
                         builder: (context) => const Manuscripts()));
               },
             ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Home'),
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const HomeScreen()));
+              },
+            ),
+            ListTile(
+                leading: const Icon(Icons.map),
+                title: const Text('Interactive Map'),
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const InteractiveMap()));
+                },
+              ),
           ],
         ),
       ),

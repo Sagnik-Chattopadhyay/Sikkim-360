@@ -2,7 +2,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  final VoidCallback? onClickedSignUp; // 🔹 added callback
+
+  const LoginPage({super.key, this.onClickedSignUp});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -36,7 +38,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Log In"), backgroundColor: Colors.teal),
+      appBar:
+      AppBar(title: const Text("Log In"), backgroundColor: Colors.teal),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -50,8 +53,9 @@ class _LoginPageState extends State<LoginPage> {
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.email),
                 ),
-                validator: (value) =>
-                value == null || !value.contains('@') ? "Enter valid email" : null,
+                validator: (value) => value == null || !value.contains('@')
+                    ? "Enter valid email"
+                    : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -62,8 +66,9 @@ class _LoginPageState extends State<LoginPage> {
                   prefixIcon: Icon(Icons.lock),
                 ),
                 obscureText: true,
-                validator: (value) =>
-                value != null && value.length < 6 ? "Password too short" : null,
+                validator: (value) => value != null && value.length < 6
+                    ? "Password too short"
+                    : null,
               ),
               const SizedBox(height: 24),
               ElevatedButton(
@@ -78,6 +83,15 @@ class _LoginPageState extends State<LoginPage> {
                   }
                 },
                 child: const Text("Log In"),
+              ),
+              const SizedBox(height: 16),
+              // 🔹 Sign up link
+              TextButton(
+                onPressed: widget.onClickedSignUp,
+                child: const Text(
+                  "Don't have an account? Sign Up",
+                  style: TextStyle(fontSize: 16, color: Colors.teal),
+                ),
               ),
             ],
           ),
